@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eid Mubarak 2026 🌙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+Tamil:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #D4A843;
+      --gold-light: #F0C96B;
+      --gold-pale: #FFF3C8;
+      --emerald: #0A2A4A;
+      --emerald-mid: #0D4A8A;
+      --emerald-light: #1A6DC0;
+      --cream: #E8F4FF;
+      --crimson: #8B1A1A;
+      --night: #03111F;
+      --sky-glow: rgba(30,130,220,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: linear-gradient(160deg, #03111F 0%, #061E3A 25%, #0A3060 55%, #0D4A8A 80%, #0A3060 100%);
+      background-attachment: fixed;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── STARFIELD ── */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── LANTERNS ── */
+    .lanterns {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-around;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .lantern-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+    }
+
+    .lantern-wrap:nth-child(odd)  { animation: swing 5s ease-in-out infinite; }
+    .lantern-wrap:nth-child(even) { animation: swing 6s ease-in-out infinite reverse; }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(-6deg); }
+      50%       { transform: rotate(6deg); }
+    }
+
+    .lantern-string {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(212,168,67,0.6), rgba(212,168,67,0.15));
+    }
+
+    .lantern {
+      width: 28px;
+      height: 40px;
+      border-radius: 50% 50% 40% 40% / 40% 40% 50% 50%;
+      position: relative;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    .lantern::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: inherit;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .lantern::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 6px;
+      border-radius: 0 0 50% 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .l1 { color: #D4A843; background: radial-gradient(circle at 35% 35%, #F0C96B, #A07820); }
+    .l2 { color: #C0392B; background: radial-gradient(circle at 35% 35%, #E74C3C, #922B21); }
+    .l3 { color: #2980B9; background: radial-gradient(circle at 35% 35%, #5DADE2, #1A5276); }
+    .l4 { color: #8E44AD; background: radial-gradient(circle at 35% 35%, #BB8FCE, #6C3483); }
+    .l5 { color: #D4A843; background: radial-gradient(circle at 35% 35%, #F0C96B, #A07820); }
+    .l6 { color: #27AE60; background: radial-gradient(circle at 35% 35%, #58D68D, #1E8449); }
+
+    /* ── MAIN WRAPPER ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 60px;
+      position: relative;
+    }
+
+    /* Decorative arch */
+    .arch {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(700px, 95vw);
+      height: 320px;
+      border: 1px solid rgba(212,168,67,0.18);
+      border-bottom: none;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      pointer-events: none;
+    }
+
+    .arch::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212,168,67,0.10);
+      border-bottom: none;
+      border-radius: inherit;
+    }
+
+    .moon-wrap {
+      position: relative;
+      margin-bottom: 24px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .moon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF3C8, #D4A843 60%, #A07820);
+      box-shadow:
+        0 0 30px rgba(212,168,67,0.7),
+        0 0 60px rgba(212,168,67,0.3),
+        0 0 100px rgba(212,168,67,0.15);
+      position: relative;
+    }
+
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      background: #03111F;
+      box-shadow: inset 2px -2px 10px rgba(0,0,0,0.4);
+    }
+
+    .star-icon {
+      position: absolute;
+      top: -10px; right: -30px;
+      font-size: 28px;
+      filter: drop-shadow(0 0 8px #D4A843);
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .arabic-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(212,168,67,0.5);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .english-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 4vw, 2.4rem);
+      font-style: italic;
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      margin-top: 8px;
+      animation: fadeUp 1.4s ease both;
+    }
+
+    .date-badge {
+      margin-top: 20px;
+      padding: 8px 28px;
+      border: 1px solid rgba(212,168,67,0.45);
+      border-radius: 40px;
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      background: rgba(212,168,67,0.07);
+      animation: fadeUp 1.6s ease both;
+    }
+
+    .divider {
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 28px auto;
+      animation: fadeUp 1.8s ease both;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: rgba(253,248,239,0.75);
+      max-width: 500px;
+      line-height: 1.8;
+      font-weight: 300;
+      animation: fadeUp 2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.5;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      animation: fadeUp 2.2s ease both;
+    }
+
+    .scroll-hint span { animation: bounce 2s ease-in-out infinite; display: block; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* ── GEOMETRIC ORNAMENT ── */
+    .ornament-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 auto 60px;
+      padding: 0 24px;
+    }
+
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,67,0.4));
+    }
+    .ornament-line.rev {
+      background: linear-gradient(to left, transparent, rgba(212,168,67,0.4));
+    }
+
+    .ornament-diamond {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(212,168,67,0.6);
+    }
+
+    /* ── MESSAGE SECTION ── */
+    .section {
+      width: 100%;
+      max-width: 1000px;
+      padding: 0 24px 80px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      text-align: center;
+      color: var(--cream);
+      margin-bottom: 40px;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(13,74,138,0.25), rgba(3,17,31,0.6));
+      border: 1px solid rgba(212,168,67,0.18);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(212,168,67,0.08);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: rgba(253,248,239,0.7);
+      font-weight: 300;
+    }
+
+    /* ── WISHES SECTION ── */
+    .wishes-wrap {
+      background: linear-gradient(135deg, rgba(212,168,67,0.06), rgba(13,74,138,0.15));
+      border: 1px solid rgba(212,168,67,0.15);
+      border-radius: 24px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wishes-wrap::before {
+      content: '☪';
+      position: absolute;
+      font-size: 200px;
+      color: rgba(212,168,67,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .wish-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      color: var(--gold);
+      margin-bottom: 12px;
+      direction: rtl;
+    }
+
+    .wish-english {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .wish-desc {
+      font-size: 0.95rem;
+      color: rgba(253,248,239,0.6);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.85;
+    }
+
+    /* ── SIGNATURE ── */
+    .signature-wrap {
+      text-align: center;
+      padding: 50px 24px 20px;
+      position: relative;
+    }
+
+    .sig-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .sig-line {
+      display: block;
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,67,0.5));
+    }
+
+    .sig-line:last-child {
+      background: linear-gradient(to left, transparent, rgba(212,168,67,0.5));
+    }
+
+    .sig-crescent {
+      font-size: 1.6rem;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(212,168,67,0.6));
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sig-from {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(253,248,239,0.5);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .sig-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(212,168,67,0.4);
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .sig-lineage {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(253,248,239,0.55);
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .sig-father {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .sig-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      color: rgba(253,248,239,0.3);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── SHARE BUTTON ── */
+    .cta-wrap {
+      text-align: center;
+      margin-top: 50px;
+      padding-bottom: 80px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, var(--gold), #A07820);
+      color: var(--night);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(212,168,67,0.3);
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212,168,67,0.5);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid rgba(212,168,67,0.12);
+      font-size: 0.8rem;
+      color: rgba(253,248,239,0.35);
+      letter-spacing: 0.1em;
+      width: 100%;
+    }
+
+    /* ── FIREWORK PARTICLES ── */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100;
+      animation: particle-fly 1.2s ease-out forwards;
+    }
+
+    @keyframes particle-fly {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+    }
+
+    .tamil {
+      font-family: 'Noto Serif Tamil', serif;
+    }
+
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switcher {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(212,168,67,0.4);
+      background: rgba(6,32,26,0.85);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      font-family: 'Noto Serif Tamil', serif;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: rgba(212,168,67,0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Tamil title */
+    .tamil-title {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: clamp(1.3rem, 4vw, 2.6rem);
+      color: var(--gold-light);
+      margin-top: 6px;
+      animation: fadeUp 1.6s ease both;
+      letter-spacing: 0.02em;
+    }
+
+    /* Tamil wish text */
+    .wish-tamil {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    /* Tamil card text */
+    .card-text-tamil {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: rgba(253,248,239,0.65);
+      margin-top: 6px;
+    }
+
+    /* Tamil sig */
+    .sig-tamil {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 0.95rem;
+      color: rgba(253,248,239,0.5);
+      margin-top: 4px;
+    }
+
+    /* hide/show logic */
+    .tamil-text { display: none; }
+    body.lang-ta .tamil-text { display: block; }
+    body.lang-ta .english-only { display: none; }
+
+    /* ── SKY SHIMMER OVERLAY ── */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── MAKKAH & MADINAH GALLERY ── */
+    .holy-gallery-section {
+      width: 100%;
+      max-width: 1000px;
+      padding: 0 24px 80px;
+    }
+
+    .holy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .holy-grid { grid-template-columns: 1fr; }
+    }
+
+    .holy-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(212,168,67,0.3);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,168,67,0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      aspect-ratio: 4/3;
+      background: #03111F;
+    }
+
+    .holy-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 30px rgba(212,168,67,0.15);
+    }
+
+    .holy-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+      filter: brightness(0.85) saturate(1.1);
+    }
+
+    .holy-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.95) saturate(1.2);
+    }
+
+    .holy-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      z-index: 3;
+    }
+
+    .holy-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,17,31,0.88) 0%, rgba(3,17,31,0.2) 50%, transparent 100%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .holy-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212,168,67,0.15);
+      border: 1px solid rgba(212,168,67,0.4);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .holy-card-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .holy-card-title-en {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(232,244,255,0.8);
+      margin-bottom: 4px;
+    }
+
+    .holy-card-title-ta {
+      font-family: 'Noto Serif Tamil', serif;
+      font-size: 0.82rem;
+      color: rgba(232,244,255,0.55);
+    }
+
+    .holy-card-desc {
+      font-size: 0.78rem;
+      color: rgba(232,244,255,0.5);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    /* ── EID NAMAZ NOTICE BANNER ── */
+    .notice-banner {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto 60px;
+      padding: 0 24px;
+    }
+    .notice-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(139,26,26,0.25), rgba(180,50,20,0.18));
+      border: 1px solid rgba(212,168,67,0.5);
+      box-shadow: 0 0 40px rgba(212,168,67,0.12), inset 0 0 60px rgba(139,26,26,0.08);
+    }
+    .notice-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), #E74C3C, var(--gold), transparent);
+    }
+    .notice-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 32px;
+      flex-wrap: wrap;
+    }
+    .notice-icon-wrap {
+      flex-shrink: 0;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,168,67,0.2), rgba(212,168,67,0.08));
+      border: 2px solid rgba(212,168,67,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: pulse-glow 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,67,0.4); }
+      50%       { box-shadow: 0 0 0 12px rgba(212,168,67,0); }
+    }
+    .notice-content { flex: 1; min-width: 200px; }
+    .notice-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #A07820);
+      color: var(--night);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .notice-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .notice-title span { color: var(--gold); }
+    .notice-sub { font-size: 0.9rem; color: rgba(253,248,239,0.6); letter-spacing: 0.05em; }
+    .notice-time-wrap {
+      flex-shrink: 0;
+      text-align: center;
+      background: rgba(212,168,67,0.1);
+      border: 1px solid rgba(212,168,67,0.3);
+      border-radius: 14px;
+      padding: 14px 24px;
+    }
+    .notice-time {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(212,168,67,0.4);
+    }
+    .notice-am { font-size: 0.8rem; color: rgba(253,248,239,0.5); letter-spacing: 0.15em; margin-top: 4px; }
+
+    /* ── SURAH SECTION ── */
+    .surah-section { width: 100%; max-width: 1000px; padding: 0 24px 80px; }
+    .surah-container {
+      background: linear-gradient(160deg, rgba(13,74,138,0.25), rgba(3,17,31,0.7));
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .surah-header {
+      background: linear-gradient(135deg, rgba(212,168,67,0.12), rgba(13,74,138,0.35));
+      border-bottom: 1px solid rgba(212,168,67,0.2);
+      padding: 30px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .surah-meta { flex: 1; }
+    .surah-number {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #A07820);
+      color: var(--night);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .surah-name-ar { font-family: 'Amiri', serif; font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--gold); line-height: 1.1; }
+    .surah-name-en { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: rgba(253,248,239,0.6); margin-top: 2px; }
+    .surah-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+    .surah-stat {
+      text-align: center;
+      background: rgba(212,168,67,0.08);
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 10px;
+      padding: 10px 18px;
+    }
+    .surah-stat-val { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); display: block; }
+    .surah-stat-lbl { font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(253,248,239,0.45); display: block; margin-top: 2px; }
+    .bismillah-wrap {
+      text-align: center;
+      padding: 32px 24px 16px;
+      border-bottom: 1px solid rgba(212,168,67,0.1);
+    }
+    .bismillah-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(212,168,67,0.3);
+      direction: rtl;
+      margin-bottom: 8px;
+    }
+    .bismillah-en { font-size: 0.85rem; color: rgba(253,248,239,0.45); font-style: italic; letter-spacing: 0.08em; }
+    .verses-wrap {
+      padding: 0 24px 24px;
+      max-height: 520px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212,168,67,0.3) transparent;
+    }
+    .verses-wrap::-webkit-scrollbar { width: 4px; }
+    .verses-wrap::-webkit-scrollbar-track { background: transparent; }
+    .verses-wrap::-webkit-scrollbar-thumb { background: rgba(212,168,67,0.3); border-radius: 4px; }
+    .verse {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(212,168,67,0.07);
+      align-items: start;
+    }
+    .verse:last-child { border-bottom: none; }
+    .verse-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,168,67,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 6px;
+      font-family: 'Amiri', serif;
+    }
+    .verse-texts { display: flex; flex-direction: column; gap: 10px; }
+    .verse-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      color: var(--cream);
+      direction: rtl;
+      line-height: 1.9;
+      text-align: right;
+    }
+    .verse-en { font-size: 0.88rem; color: rgba(253,248,239,0.6); line-height: 1.75; font-style: italic; }
+    .verse-ta { font-family: 'Noto Serif Tamil', serif; font-size: 0.85rem; color: rgba(253,248,239,0.5); line-height: 1.85; }
+    .surah-note {
+      text-align: center;
+      padding: 20px 24px 28px;
+      border-top: 1px solid rgba(212,168,67,0.1);
+      font-size: 0.8rem;
+      color: rgba(253,248,239,0.35);
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .wishes-wrap { padding: 32px 20px; }
+      .arch { display: none; }
+      .notice-inner { padding: 20px; gap: 16px; }
+      .surah-header { padding: 20px; }
+      .verse-ar { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- Language Switcher -->
+<div class="lang-switcher">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+  <button class="lang-btn" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+</div>
+
+<!-- Lanterns -->
+<div class="lanterns">
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l1"></div></div>
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l2"></div></div>
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l3"></div></div>
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l4"></div></div>
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l5"></div></div>
+  <div class="lantern-wrap"><div class="lantern-string"></div><div class="lantern l6"></div></div>
+</div>
+
+<div class="page">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="arch"></div>
+
+    <div class="moon-wrap">
+      <div class="moon"></div>
+      <span class="star-icon">✦</span>
+    </div>
+
+    <h1 class="arabic-title">عيد مبارك</h1>
+    <p class="english-title english-only">Eid Mubarak</p>
+    <p class="tamil-title tamil-text">ஈத் முபாரக்</p>
+    <div class="date-badge english-only">21 MARCH 2026 &nbsp;·&nbsp; 1447 AH</div>
+    <div class="date-badge tamil-text tamil" style="display:none;">21 மார்ச் 2026 &nbsp;·&nbsp; 1447 ஹிஜ்ரி</div>
+
+    <div class="divider"></div>
+
+    <p class="tagline english-only">
+      May this blessed Eid fill your home with joy, your heart with peace,
+      and your life with the warmth of loved ones.
+    </p>
+    <p class="tagline tamil-text tamil" style="display:none;">
+      இந்த பரக்கத்தான ஈத் உங்கள் இல்லத்தில் மகிழ்ச்சியையும்,
+      உங்கள் இதயத்தில் அமைதியையும், உங்கள் வாழ்வில்
+      அன்பின்온기ையும் நிரப்பட்டும்.
+    </p>
+
+    <div class="scroll-hint">
+      <span style="font-size:1.2rem">↓</span>
+      <span class="english-only">EXPLORE</span>
+      <span class="tamil-text tamil" style="display:none;">மேலும் காண்க</span>
+    </div>
+  </section>
+
+  <!-- WISHES -->
+  <div class="ornament-row">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line rev"></div>
+  </div>
+
+  <section class="section">
+    <p class="section-label english-only">OUR HEARTFELT MESSAGE</p>
+    <p class="section-label tamil-text tamil" style="display:none;">எங்கள் இதய வாழ்த்துக்கள்</p>
+    <h2 class="section-title english-only">A Special Wish for You</h2>
+    <h2 class="section-title tamil-text tamil" style="display:none;">உங்களுக்கான சிறப்பு வாழ்த்து</h2>
+
+    <div class="wishes-wrap">
+      <div class="wish-arabic">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</div>
+      <div class="wish-english english-only">"May Allah accept from us and from you"</div>
+      <div class="wish-tamil tamil-text tamil" style="display:none;">"அல்லாஹ் நம்மிடமிருந்தும் உங்களிடமிருந்தும் ஏற்றுக்கொள்வானாக"</div>
+      <p class="wish-desc english-only">
+        As the crescent moon heralds the end of a blessed Ramadan, we gather in gratitude
+        and joy. To our beloved family and dear friends — near and far — we send you our
+        warmest Eid greetings. May Allah shower His choicest blessings upon you and your
+        loved ones this beautiful day.
+      </p>
+      <p class="wish-desc tamil-text tamil" style="display:none;">
+        பரக்கத்தான ரமளானின் இறுதியில், நன்றியுடனும் மகிழ்ச்சியுடனும்
+        ஒன்று கூடுகிறோம். அன்பான குடும்பத்தினரே, நேசமான நண்பர்களே —
+        அருகிலும் தொலைவிலும் உள்ளவர்களே — எங்கள் அன்பான ஈத் வாழ்த்துக்களை
+        உங்களுக்கு அனுப்புகிறோம். இந்த புனித நாளில் அல்லாஹ் உங்களையும்
+        உங்கள் குடும்பத்தையும் ஆசீர்வதிப்பானாக.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLESSINGS CARDS -->
+  <section class="section">
+    <p class="section-label english-only">EIDIYAH FROM US TO YOU</p>
+    <p class="section-label tamil-text tamil" style="display:none;">உங்களுக்கான ஈதியா</p>
+    <h2 class="section-title english-only">Our Blessings for You</h2>
+    <h2 class="section-title tamil-text tamil" style="display:none;">எங்கள் ஆசீர்வாதங்கள்</h2>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">🤲</span>
+        <div class="card-title english-only">Peace & Serenity</div>
+        <div class="card-title tamil-text tamil" style="display:none;">அமைதி &amp; நிம்மதி</div>
+        <p class="card-text english-only">May your heart be filled with tranquillity and your days wrapped in the peace that only Allah can bestow.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">உங்கள் இதயம் அமைதியால் நிறைந்திருக்கட்டும். அல்லாஹ் மட்டுமே தரக்கூடிய சாந்தி உங்கள் நாட்களை சூழ்ந்திருக்கட்டும்.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌿</span>
+        <div class="card-title english-only">Health & Wellness</div>
+        <div class="card-title tamil-text tamil" style="display:none;">ஆரோக்கியம் &amp; நலன்</div>
+        <p class="card-text english-only">May you and your family enjoy the finest health, strength, and vitality throughout this year and all the years to come.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">நீங்களும் உங்கள் குடும்பத்தினரும் இந்த ஆண்டும் வரும் ஆண்டுகளிலும் சிறந்த உடல் நலனையும் வலிமையையும் பெறட்டும்.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💛</span>
+        <div class="card-title english-only">Love & Togetherness</div>
+        <div class="card-title tamil-text tamil" style="display:none;">அன்பு &amp; ஒற்றுமை</div>
+        <p class="card-text english-only">May the bonds of family and friendship grow stronger, filling your home with laughter, warmth, and endless love.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">குடும்ப மற்றும் நட்பின் பிணைப்பு வலுப்பெறட்டும். உங்கள் இல்லம் சிரிப்பாலும், அன்பாலும் நிறைந்திருக்கட்டும்.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✨</span>
+        <div class="card-title english-only">Blessings & Abundance</div>
+        <div class="card-title tamil-text tamil" style="display:none;">பரக்கத் &amp; வளமை</div>
+        <p class="card-text english-only">May Allah open the doors of His mercy and grant you barakah in your rizq, time, and every endeavour.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">அல்லாஹ் அவனது கருணையின் கதவுகளைத் திறந்து, உங்கள் ரிஸ்க்கிலும், நேரத்திலும், ஒவ்வொரு முயற்சியிலும் பரக்கத் வழங்குவானாக.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🕌</span>
+        <div class="card-title english-only">Accepted Ibadah</div>
+        <div class="card-title tamil-text tamil" style="display:none;">ஏற்றுக்கொள்ளப்பட்ட இபாதத்</div>
+        <p class="card-text english-only">May Allah accept every prayer, fast, and act of worship from your blessed Ramadan and multiply its rewards.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">உங்கள் பரக்கத்தான ரமளானில் செய்த ஒவ்வொரு தொழுகை, நோன்பு மற்றும் வணக்கத்தையும் அல்லாஹ் ஏற்று பலன்களை பல மடங்கு பெருக்குவானாக.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌙</span>
+        <div class="card-title english-only">Many More Eids</div>
+        <div class="card-title tamil-text tamil" style="display:none;">இன்னும் பல ஈதுகள்</div>
+        <p class="card-text english-only">May we all be blessed to witness many more Eids together, in happiness, in faith, and in the company of those we cherish.</p>
+        <p class="card-text-tamil tamil-text" style="display:none;">நாம் அனைவரும் இன்னும் பல ஈதுகளை மகிழ்ச்சியுடனும், ஈமானுடனும், நேசிப்போர் அருகில் கொண்டாடும் பாக்கியம் பெறட்டும்.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAKKAH & MADINAH HOLY SITES ── -->
+  <div class="ornament-row">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line rev"></div>
+  </div>
+
+  <section class="holy-gallery-section">
+    <div style="text-align:center; margin-bottom:28px;">
+      <p class="section-label english-only">THE HOLIEST PLACES ON EARTH</p>
+      <p class="section-label tamil-text tamil" style="display:none;">பூமியின் மிகவும் புனிதமான இடங்கள்</p>
+      <h2 class="section-title english-only">Makkah &amp; Madinah</h2>
+      <h2 class="section-title tamil-text tamil" style="display:none;">மக்கா &amp; மதீனா</h2>
+    </div>
+
+    <div class="holy-grid">
+
+      <!-- MAKKAH CARD -->
+      <div class="holy-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Masjid_Al_Haram%2C_Makkah%2C_Saudi_Arabia.jpg/1280px-Masjid_Al_Haram%2C_Makkah%2C_Saudi_Arabia.jpg"
+          alt="Masjid Al-Haram, Makkah"
+          onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Masjid_al-Haram_in_Mecca.jpg/1280px-Masjid_al-Haram_in_Mecca.jpg'; this.onerror=null;"
+        />
+        <div class="holy-card-overlay">
+          <div class="holy-card-badge">☪ MAKKAH AL-MUKARRAMAH</div>
+          <div class="holy-card-title-ar">مَكَّةُ الْمُكَرَّمَة</div>
+          <div class="holy-card-title-en english-only">Masjid Al-Haram · The Grand Mosque</div>
+          <div class="holy-card-title-ta tamil-text tamil" style="display:none;">மஸ்ஜிதுல் ஹராம் · மகா மசூதி</div>
+          <div class="holy-card-desc english-only">Home of the Kaaba — the holiest site in Islam. Every Muslim's heart turns here in prayer, five times a day.</div>
+          <div class="holy-card-desc tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">கஃபா இருக்கும் இடம் — இஸ்லாத்தின் மிகவும் புனிதமான தலம். ஒவ்வொரு முஸ்லிமும் நாளில் ஐந்து தடவை இங்கு திரும்பி தொழுகின்றனர்.</div>
+        </div>
+      </div>
+
+      <!-- MADINAH CARD -->
+      <div class="holy-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Masjid_Nabawi%2C_Medina%2C_Saudi_Arabia.jpg/1280px-Masjid_Nabawi%2C_Medina%2C_Saudi_Arabia.jpg"
+          alt="Masjid Al-Nabawi, Madinah"
+          onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Masjid_an-Nabawi.jpg/1280px-Masjid_an-Nabawi.jpg'; this.onerror=null;"
+        />
+        <div class="holy-card-overlay">
+          <div class="holy-card-badge">🕌 MADINAH AL-MUNAWWARAH</div>
+          <div class="holy-card-title-ar">الْمَدِينَةُ الْمُنَوَّرَة</div>
+          <div class="holy-card-title-en english-only">Masjid Al-Nabawi · The Prophet's Mosque</div>
+          <div class="holy-card-title-ta tamil-text tamil" style="display:none;">மஸ்ஜிதுந் நபவி · நபிகளாரின் மசூதி</div>
+          <div class="holy-card-desc english-only">The resting place of Prophet Muhammad ﷺ. The city of light that shines with faith, love, and divine blessing.</div>
+          <div class="holy-card-desc tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">நபி முஹம்மது ﷺ அடக்கமிருக்கும் புனித நகரம். ஈமான், அன்பு, மற்றும் அல்லாஹ்வின் அருளால் ஒளிர்கின்ற நகரம்.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Beautiful dua below photos -->
+    <div style="text-align:center; margin-top:28px; padding: 20px 24px; border: 1px solid rgba(212,168,67,0.15); border-radius:16px; background: rgba(13,74,138,0.1);">
+      <div style="font-family:'Amiri',serif; font-size:clamp(1.1rem,2.5vw,1.6rem); color:var(--gold); margin-bottom:8px;">
+        اللَّهُمَّ بَلِّغْنَا رَمَضَانَ وَاجْعَلْنَا مِنَ الْعُتَقَاءِ مِنَ النَّارِ
+      </div>
+      <div class="english-only" style="font-size:0.85rem; color:rgba(232,244,255,0.5); font-style:italic;">
+        "O Allah, let us reach Ramadan and make us among those freed from the Fire."
+      </div>
+      <div class="tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif; font-size:0.82rem; color:rgba(232,244,255,0.5);">
+        "இறைவா! எங்களை ரமளானை அடையச் செய், எங்களை நரக நெருப்பிலிருந்து விடுவிக்கப்பட்டவர்களில் ஆக்குவாயாக."
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EID NAMAZ IMPORTANT NOTICE ── -->
+  <div class="ornament-row">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line rev"></div>
+  </div>
+
+  <div class="notice-banner">
+    <div style="text-align:center; margin-bottom:20px;">
+      <p class="section-label english-only">IMPORTANT INFORMATION</p>
+      <p class="section-label tamil-text tamil" style="display:none;">முக்கியமான தகவல்</p>
+    </div>
+    <div class="notice-box">
+      <div class="notice-inner">
+        <div class="notice-icon-wrap">🕌</div>
+        <div class="notice-content">
+          <div class="notice-tag english-only">📢 Notice</div>
+          <div class="notice-tag tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">📢 அறிவிப்பு</div>
+          <div class="notice-title english-only">Eid Namaz <span>Begins at 8:30 AM</span></div>
+          <div class="notice-title tamil-text tamil" style="display:none;">ஈத் நமாஸ் <span>காலை 8:30 மணிக்கு</span> தொடங்கும்</div>
+          <p class="notice-sub english-only">21st March 2026 &nbsp;·&nbsp; Please arrive early &nbsp;·&nbsp; Bring your prayer mat</p>
+          <p class="notice-sub tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">21 மார்ச் 2026 &nbsp;·&nbsp; சீக்கிரம் வாருங்கள் &nbsp;·&nbsp; தொழுகை பாயை கொண்டு வாருங்கள்</p>
+        </div>
+        <div class="notice-time-wrap">
+          <div class="notice-time">8:30</div>
+          <div class="notice-am english-only">MORNING</div>
+          <div class="notice-am tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">காலை</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SURAH AL-BAQARAH SECTION ── -->
+  <div class="ornament-row">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line rev"></div>
+  </div>
+
+  <section class="surah-section">
+    <div style="text-align:center; margin-bottom:28px;">
+      <p class="section-label english-only">HOLY QURAN</p>
+      <p class="section-label tamil-text tamil" style="display:none;">திருக்குர்ஆன்</p>
+      <h2 class="section-title english-only">Surah Al-Baqarah</h2>
+      <h2 class="section-title tamil-text tamil" style="display:none;">சூரா அல்-பகரா</h2>
+    </div>
+
+    <div class="surah-container">
+      <!-- Surah Header -->
+      <div class="surah-header">
+        <div class="surah-meta">
+          <div class="surah-number">2</div>
+          <div class="surah-name-ar">سُورَةُ الْبَقَرَة</div>
+          <div class="surah-name-en english-only">The Cow — Revealed in Madinah</div>
+          <div class="surah-name-en tamil-text tamil" style="display:none;">பசு — மதீனாவில் அருளப்பட்டது</div>
+        </div>
+        <div class="surah-stats">
+          <div class="surah-stat">
+            <span class="surah-stat-val">286</span>
+            <span class="surah-stat-lbl english-only">VERSES</span>
+            <span class="surah-stat-lbl tamil-text tamil" style="display:none;">வசனங்கள்</span>
+          </div>
+          <div class="surah-stat">
+            <span class="surah-stat-val">6201</span>
+            <span class="surah-stat-lbl english-only">WORDS</span>
+            <span class="surah-stat-lbl tamil-text tamil" style="display:none;">வார்த்தைகள்</span>
+          </div>
+          <div class="surah-stat">
+            <span class="surah-stat-val">2</span>
+            <span class="surah-stat-lbl english-only">SURAH NO.</span>
+            <span class="surah-stat-lbl tamil-text tamil" style="display:none;">சூரா எண்</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bismillah -->
+      <div class="bismillah-wrap">
+        <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah-en english-only">In the name of Allah, the Most Gracious, the Most Merciful</div>
+        <div class="bismillah-en tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">அளவற்ற அருளாளன், நிகரற்ற அன்புடையோன் அல்லாஹ்வின் பெயரால்</div>
+      </div>
+
+      <!-- Verses 1–7 -->
+      <div class="verses-wrap">
+
+        <div class="verse">
+          <div class="verse-num">١</div>
+          <div class="verse-texts">
+            <div class="verse-ar">الٓمٓ</div>
+            <div class="verse-en english-only">Alif, Lam, Meem.</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">அலிஃப், லாம், மீம்.</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٢</div>
+          <div class="verse-texts">
+            <div class="verse-ar">ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ</div>
+            <div class="verse-en english-only">This is the Book about which there is no doubt, a guidance for those conscious of Allah.</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">இதுவே அல்லாஹ்வை அஞ்சுவோருக்கு வழிகாட்டியான, எந்த சந்தேகமும் இல்லாத வேதம்.</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٣</div>
+          <div class="verse-texts">
+            <div class="verse-ar">الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ</div>
+            <div class="verse-en english-only">Who believe in the unseen, establish prayer, and spend out of what We have provided for them.</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">யார் மறைவானதில் நம்பிக்கை கொண்டு, தொழுகையை நிலைநாட்டி, நாம் வழங்கியதிலிருந்து செலவிடுகிறார்களோ (அவர்களுக்கு).</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٤</div>
+          <div class="verse-texts">
+            <div class="verse-ar">وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ</div>
+            <div class="verse-en english-only">And who believe in what has been revealed to you, and what was revealed before you, and of the Hereafter they are certain.</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">உங்களுக்கு அருளப்பட்டதிலும், உங்களுக்கு முன் அருளப்பட்டதிலும் நம்பிக்கை கொண்டு, மறுமையில் உறுதியான நம்பிக்கை கொண்டோரும் (வழிகாட்டி பெறுவர்).</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٥</div>
+          <div class="verse-texts">
+            <div class="verse-ar">أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ</div>
+            <div class="verse-en english-only">Those are upon guidance from their Lord, and it is those who are the successful.</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">இவர்களே தங்கள் இறைவனிடமிருந்து வழிகாட்டுதல் பெற்றோர்; இவர்களே வெற்றியடைவோர்.</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٢٥٥</div>
+          <div class="verse-texts">
+            <div class="verse-ar">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+            <div class="verse-en english-only">Ayat al-Kursi — Allah! There is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great. (Verse 255 — Ayat al-Kursi)</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">ஆயத்துல் குர்ஸி — அல்லாஹ்! அவனைத் தவிர வணக்கத்திற்குரியவன் இல்லை. அவன் என்றும் உயிருடன் இருப்பவன், யாவற்றையும் தாங்குபவன். அவனை மயக்கமோ தூக்கமோ தாக்காது. வானங்களிலும் பூமியிலும் உள்ளவை எல்லாம் அவனுக்கே சொந்தம். அவனது அனுமதியின்றி அவன் முன்பு யார் பரிந்துரை செய்ய முடியும்? அவர்களுக்கு முன்னே உள்ளதையும் பின்னே உள்ளதையும் அவன் அறிவான். அவன் நாடியதைத் தவிர அவனது ஞானத்திலிருந்து எதையும் அவர்கள் அளவிட முடியாது. அவனது ஆசனம் வானங்களையும் பூமியையும் தழுவியுள்ளது. அவற்றைப் பாதுகாப்பது அவனுக்கு சிரமம் இல்லை. அவனே மிக உயர்ந்தவன், மிகப் பெரியவன். (வசனம் 255 — ஆயத்துல் குர்ஸி)</div>
+          </div>
+        </div>
+
+        <div class="verse">
+          <div class="verse-num">٢٨٦</div>
+          <div class="verse-texts">
+            <div class="verse-ar">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ</div>
+            <div class="verse-en english-only">Allah does not burden a soul beyond that it can bear. It will have the consequence of what good it has gained, and it will bear the consequence of what evil it has earned. Our Lord, do not impose blame upon us if we forget or make an error. Our Lord, lay not upon us a burden like that which You laid upon those before us. Our Lord, burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our Protector, so give us victory over the disbelieving people. (Verse 286 — Last Verse)</div>
+            <div class="verse-ta tamil-text tamil" style="display:none;">அல்லாஹ் எந்த ஆன்மாவுக்கும் அதன் சக்திக்கு மீறிய சுமையை சுமத்தமாட்டான். நல்லது செய்தால் நன்மை, தீமை செய்தால் தீமை. இறைவா! நாங்கள் மறந்தால் அல்லது தவறிழைத்தால் எங்களை பிடிக்காதே. எங்களுக்கு முன்னோரின் மீது சுமத்தியது போல் எங்கள் மீது சுமையை சுமத்தாதே. இறைவா! தாங்க முடியாத சுமையை சுமத்தாதே. எங்களை மன்னி, எங்களை மறை, எங்களுக்கு கருணை புரி. நீயே எங்கள் பாதுகாவலன்; காஃபிர்களுக்கு எதிராக எங்களுக்கு வெற்றி தா. (வசனம் 286 — கடைசி வசனம்)</div>
+          </div>
+        </div>
+
+      </div><!-- end verses-wrap -->
+
+      <div class="surah-note english-only">
+        Displaying key verses from Surah Al-Baqarah (Verses 1–5, Ayat al-Kursi 255, and the closing verse 286).
+        Surah Al-Baqarah is the longest chapter of the Holy Quran with 286 verses.
+      </div>
+      <div class="surah-note tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">
+        சூரா அல்-பகராவின் முக்கிய வசனங்கள் (1-5, ஆயத்துல் குர்ஸி 255, மற்றும் கடைசி வசனம் 286) காட்டப்படுகின்றன.
+        இது திருக்குர்ஆனின் மிக நீண்ட சூராவாகும்.
+      </div>
+    </div>
+  </section>
+
+  <!-- SENDER SIGNATURE -->
+  <div class="signature-wrap">
+    <div class="sig-ornament">
+      <span class="sig-line"></span>
+      <span class="sig-crescent">☪</span>
+      <span class="sig-line"></span>
+    </div>
+    <p class="sig-from english-only">With Love &amp; Duas,</p>
+    <p class="sig-from tamil-text tamil" style="display:none;">அன்புடனும் துஆவுடனும்,</p>
+    <h3 class="sig-name">Sulthan S</h3>
+    <p class="sig-lineage english-only">Son of <span class="sig-father">Abdul Samed</span></p>
+    <p class="sig-lineage tamil-text tamil" style="display:none;"><span class="sig-father">அப்துல் சாமது</span> அவர்களின் புதல்வர்</p>
+    <p class="sig-date english-only">21st March 2026</p>
+    <p class="sig-date tamil-text tamil" style="display:none;">21 மார்ச் 2026</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <p style="margin-bottom:20px; color:rgba(253,248,239,0.5); font-size:0.85rem; letter-spacing:0.1em;">
+      <span class="english-only">CLICK TO CELEBRATE 🎉</span>
+      <span class="tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">கொண்டாட கிளிக் செய்யுங்கள் 🎉</span>
+    </p>
+    <button class="cta-btn" onclick="launchFireworks()">
+      <span class="english-only">Spread the Joy!</span>
+      <span class="tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">மகிழ்ச்சியை பரப்புங்கள்!</span>
+    </button>
+  </div>
+
+  <footer>
+    <span class="english-only">Made with ❤️ &nbsp;·&nbsp; A wish from Sulthan S, S/O Abdul Samed &nbsp;·&nbsp; Eid Mubarak 1447 AH</span>
+    <span class="tamil-text tamil" style="display:none; font-family:'Noto Serif Tamil',serif;">❤️ உடன் செய்யப்பட்டது &nbsp;·&nbsp; சுல்தான் எஸ், அப்துல் சாமது அவர் மகன் &nbsp;·&nbsp; ஈத் முபாரக் 1447 ஹிஜ்ரி</span>
+  </footer>
+</div>
+
+<script>
+  /* ── LANGUAGE SWITCHER ── */
+  function setLang(lang) {
+    const allTamil = document.querySelectorAll('.tamil-text');
+    const allEn    = document.querySelectorAll('.english-only');
+    const btnEn    = document.getElementById('btn-en');
+    const btnTa    = document.getElementById('btn-ta');
+
+    if (lang === 'ta') {
+      allTamil.forEach(el => el.style.display = '');
+      allEn.forEach(el => el.style.display = 'none');
+      btnTa.classList.add('active');
+      btnEn.classList.remove('active');
+    } else {
+      allTamil.forEach(el => el.style.display = 'none');
+      allEn.forEach(el => el.style.display = '');
+      btnEn.classList.add('active');
+      btnTa.classList.remove('active');
+    }
+  }
+</script>
+
+<script>
+  /* ── STARFIELD ── */
+  (function () {
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    function init() {
+      resize();
+      stars = Array.from({ length: 220 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3,
+        speed: Math.random() * 0.007 + 0.002,
+        phase: Math.random() * Math.PI * 2,
+        // mix of white-gold stars and sky-blue shimmer dots
+        type: Math.random() < 0.6 ? 'white' : 'blue'
+      }));
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw subtle sky-blue shimmer rays
+      for (let i = 0; i < 5; i++) {
+        const x = (W / 6) * (i + 0.5);
+        const grad = ctx.createLinearGradient(x, 0, x, H * 0.6);
+        grad.addColorStop(0, 'rgba(56,180,255,0.04)');
+        grad.addColorStop(1, 'rgba(56,180,255,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x - 80, 0, 160, H * 0.6);
+      }
+
+      stars.forEach(s => {
+        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(t * s.speed + s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        if (s.type === 'blue') {
+          ctx.fillStyle = `rgba(100,200,255,${alpha * 0.7})`;
+        } else {
+          ctx.fillStyle = `rgba(220,240,255,${alpha})`;
+        }
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => { resize(); });
+    init();
+    requestAnimationFrame(draw);
+  })();
+
+  /* ── FIREWORKS ── */
+  function launchFireworks() {
+    const colours = ['#D4A843','#F0C96B','#E74C3C','#58D68D','#5DADE2','#BB8FCE','#FFF3C8'];
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+
+    for (let burst = 0; burst < 5; burst++) {
+      setTimeout(() => {
+        const bx = cx + (Math.random() - 0.5) * 500;
+        const by = cy + (Math.random() - 0.5) * 300;
+        for (let i = 0; i < 28; i++) {
+          const angle = (Math.PI * 2 * i) / 28;
+          const dist  = 80 + Math.random() * 120;
+          const dx = Math.cos(angle) * dist + 'px';
+          const dy = Math.sin(angle) * dist + 'px';
+          const p  = document.createElement('div');
+          p.className = 'particle';
+          p.style.cssText = `
+            left: ${bx}px; top: ${by}px;
+            width: ${4 + Math.random() * 6}px;
+            height: ${4 + Math.random() * 6}px;
+            background: ${colours[Math.floor(Math.random() * colours.length)]};
+            --dx: ${dx}; --dy: ${dy};
+            box-shadow: 0 0 6px currentColor;
+          `;
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 1300);
+        }
+      }, burst * 300);
+    }
+  }
+</script>
+</body>
+</html>
